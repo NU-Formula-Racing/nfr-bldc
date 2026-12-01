@@ -307,7 +307,10 @@
 #define MCCONF_DEFAULT_MOTOR_TYPE		MOTOR_TYPE_FOC
 #endif
 #ifndef MCCONF_FOC_F_ZV
-#define MCCONF_FOC_F_ZV					30000.0
+#define MCCONF_FOC_F_ZV					40000.0	// 20 kHz switching; smoother at high ERPM than 20000 (bench 2026-11-30)
+#endif
+#ifndef MCCONF_FOC_DT_US
+#define MCCONF_FOC_DT_US				0.3		// 0.55 over-corrects at high bus voltage, 0.15 fails to start (bench 2026-11-30)
 #endif
 #ifndef MCCONF_L_MAX_ABS_CURRENT
 #define MCCONF_L_MAX_ABS_CURRENT		90.0	// The maximum absolute current above which a fault is generated (must stay below the ~100 A ADC range)
